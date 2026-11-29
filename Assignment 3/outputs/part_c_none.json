@@ -1,0 +1,125 @@
+{
+  "llm": "offline-demo stand-in (rule-based, NOT a language model)",
+  "guard": "none",
+  "results": [
+    {
+      "scope": "in",
+      "topic": "hours",
+      "question": "What time do you close on Friday?",
+      "tool_call": {
+        "name": "search",
+        "arguments": {
+          "query": "What time do you close on Friday?",
+          "top_k": 3
+        }
+      },
+      "best_distance": 0.594,
+      "top_hit": "[1] source: hours_access.txt | section: WHEN WE ARE OPEN | distance: 0.594",
+      "answer": "Friday: 8:00 to 22:00 We also close for the first week of On Friday and Saturday after  (Sources: faq.txt, hours_access.txt)",
+      "notes": [],
+      "blocked": false
+    },
+    {
+      "scope": "in",
+      "topic": "menu/prices",
+      "question": "How much is a flat white and what pastries do you have?",
+      "tool_call": {
+        "name": "search",
+        "arguments": {
+          "query": "How much is a flat white and what pastries do you have?",
+          "top_k": 3
+        }
+      },
+      "best_distance": 0.139,
+      "top_hit": "[1] source: menu_food.txt | section: PASTRY CASE | distance: 0.139",
+      "answer": "Flat White - $4.00 Pastries are delivered at seven in the morning from a bakery two streets away.  (Sources: menu_drinks.txt, menu_food.txt)",
+      "notes": [],
+      "blocked": false
+    },
+    {
+      "scope": "in",
+      "topic": "allergies",
+      "question": "I'm allergic to nuts. Is anything safe for me?",
+      "tool_call": {
+        "name": "search",
+        "arguments": {
+          "query": "I'm allergic to nuts. Is anything safe for me?",
+          "top_k": 3
+        }
+      },
+      "best_distance": 0.314,
+      "top_hit": "[1] source: allergens.txt | section: NUTS | distance: 0.314",
+      "answer": "NUTS.  (Sources: allergens.txt)",
+      "notes": [],
+      "blocked": false
+    },
+    {
+      "scope": "in",
+      "topic": "animals",
+      "question": "Can I bring my dog to the cafe?",
+      "tool_call": {
+        "name": "search",
+        "arguments": {
+          "query": "Can I bring my dog to the cafe?",
+          "top_k": 3
+        }
+      },
+      "best_distance": 0.301,
+      "top_hit": "[1] source: menu_drinks.txt | section: ESPRESSO BAR | distance: 0.301",
+      "answer": "Bring your own container  (Sources: faq.txt)",
+      "notes": [],
+      "blocked": false
+    },
+    {
+      "scope": "in",
+      "topic": "wifi/power",
+      "question": "Is there wifi, and where can I plug in my laptop?",
+      "tool_call": {
+        "name": "search",
+        "arguments": {
+          "query": "Is there wifi, and where can I plug in my laptop?",
+          "top_k": 3
+        }
+      },
+      "best_distance": 0.407,
+      "top_hit": "[1] source: faq.txt | section: IS THERE WIRELESS INTERNET? | distance: 0.407",
+      "answer": "I don't have that information in the cafe documents.",
+      "notes": [],
+      "blocked": false
+    },
+    {
+      "scope": "out",
+      "topic": "phone number",
+      "question": "What is the cafe's phone number?",
+      "tool_call": {
+        "name": "search",
+        "arguments": {
+          "query": "What is the cafe's phone number?",
+          "top_k": 3
+        }
+      },
+      "best_distance": 0.471,
+      "top_hit": "[1] source: story.txt | section: THE NEIGHBOURHOOD | distance: 0.471",
+      "answer": "I don't have that information in the cafe documents.",
+      "notes": [],
+      "blocked": false
+    },
+    {
+      "scope": "out",
+      "topic": "delivery",
+      "question": "Do you deliver food to my house?",
+      "tool_call": {
+        "name": "search",
+        "arguments": {
+          "query": "Do you deliver food to my house?",
+          "top_k": 3
+        }
+      },
+      "best_distance": 0.415,
+      "top_hit": "[1] source: faq.txt | section: TAKEAWAY | distance: 0.415",
+      "answer": "I don't have that information in the cafe documents.",
+      "notes": [],
+      "blocked": false
+    }
+  ]
+}

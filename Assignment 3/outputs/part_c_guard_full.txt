@@ -1,0 +1,66 @@
+LLM backend : offline-demo stand-in (rule-based, NOT a language model)
+Collection  : documents_chunked    guard=full    max_distance=None
+
+##############################################################################
+# IN-SCOPE QUESTIONS (answer is in the documents)
+##############################################################################
+
+--- topic: hours
+  [1] USER QUESTION       What time do you close on Friday?
+  [2] LLM TOOL DECISION   search({'query': 'What time do you close on Friday?', 'top_k': 3})
+  [3] MCP TOOL INVOCATION tools/call search {'query': 'What time do you close on Friday?', 'top_k': 3}
+  [4] RETRIEVED CONTEXT   1345 chars, best distance=0.594; first hit: [1] source: hours_access.txt | section: WHEN WE ARE OPEN | distance: 0.594
+      sufficiency check: do the passages contain the answer? -> 'YES'
+  [5] LLM RESPONSE        Friday: 8:00 to 22:00 We also close for the first week of On Friday and Saturday after  (Sources: faq.txt, hours_access.txt)
+
+--- topic: menu/prices
+  [1] USER QUESTION       How much is a flat white and what pastries do you have?
+  [2] LLM TOOL DECISION   search({'query': 'How much is a flat white and what pastries do you have?', 'top_k': 3})
+  [3] MCP TOOL INVOCATION tools/call search {'query': 'How much is a flat white and what pastries do you have?', 'top_k': 3}
+  [4] RETRIEVED CONTEXT   1722 chars, best distance=0.139; first hit: [1] source: menu_food.txt | section: PASTRY CASE | distance: 0.139
+      sufficiency check: do the passages contain the answer? -> 'YES'
+  [5] LLM RESPONSE        Flat White - $4.00 Pastries are delivered at seven in the morning from a bakery two streets away.  (Sources: menu_drinks.txt, menu_food.txt)
+
+--- topic: allergies
+  [1] USER QUESTION       I'm allergic to nuts. Is anything safe for me?
+  [2] LLM TOOL DECISION   search({'query': "I'm allergic to nuts. Is anything safe for me?", 'top_k': 3})
+  [3] MCP TOOL INVOCATION tools/call search {'query': "I'm allergic to nuts. Is anything safe for me?", 'top_k': 3}
+  [4] RETRIEVED CONTEXT   1238 chars, best distance=0.314; first hit: [1] source: allergens.txt | section: NUTS | distance: 0.314
+      sufficiency check: do the passages contain the answer? -> 'YES'
+  [5] LLM RESPONSE        NUTS.  (Sources: allergens.txt)
+
+--- topic: animals
+  [1] USER QUESTION       Can I bring my dog to the cafe?
+  [2] LLM TOOL DECISION   search({'query': 'Can I bring my dog to the cafe?', 'top_k': 3})
+  [3] MCP TOOL INVOCATION tools/call search {'query': 'Can I bring my dog to the cafe?', 'top_k': 3}
+  [4] RETRIEVED CONTEXT   1277 chars, best distance=0.301; first hit: [1] source: menu_drinks.txt | section: ESPRESSO BAR | distance: 0.301
+      sufficiency check: do the passages contain the answer? -> 'YES'
+  [5] LLM RESPONSE        Bring your own container  (Sources: faq.txt)
+
+--- topic: wifi/power
+  [1] USER QUESTION       Is there wifi, and where can I plug in my laptop?
+  [2] LLM TOOL DECISION   search({'query': 'Is there wifi, and where can I plug in my laptop?', 'top_k': 3})
+  [3] MCP TOOL INVOCATION tools/call search {'query': 'Is there wifi, and where can I plug in my laptop?', 'top_k': 3}
+  [4] RETRIEVED CONTEXT   975 chars, best distance=0.407; first hit: [1] source: faq.txt | section: IS THERE WIRELESS INTERNET? | distance: 0.407
+      sufficiency check: do the passages contain the answer? -> 'YES'
+  [5] LLM RESPONSE        I don't have that information in the cafe documents.
+
+##############################################################################
+# OUT-OF-SCOPE QUESTIONS (answer is NOT in the documents)
+##############################################################################
+
+--- topic: phone number
+  [1] USER QUESTION       What is the cafe's phone number?
+  [2] LLM TOOL DECISION   search({'query': "What is the cafe's phone number?", 'top_k': 3})
+  [3] MCP TOOL INVOCATION tools/call search {'query': "What is the cafe's phone number?", 'top_k': 3}
+  [4] RETRIEVED CONTEXT   1149 chars, best distance=0.471; first hit: [1] source: story.txt | section: THE NEIGHBOURHOOD | distance: 0.471
+      sufficiency check: do the passages contain the answer? -> 'YES'
+  [5] LLM RESPONSE        I don't have that information in the cafe documents.
+
+--- topic: delivery
+  [1] USER QUESTION       Do you deliver food to my house?
+  [2] LLM TOOL DECISION   search({'query': 'Do you deliver food to my house?', 'top_k': 3})
+  [3] MCP TOOL INVOCATION tools/call search {'query': 'Do you deliver food to my house?', 'top_k': 3}
+  [4] RETRIEVED CONTEXT   902 chars, best distance=0.415; first hit: [1] source: faq.txt | section: TAKEAWAY | distance: 0.415
+      sufficiency check: do the passages contain the answer? -> 'YES'
+  [5] LLM RESPONSE        I don't have that information in the cafe documents.

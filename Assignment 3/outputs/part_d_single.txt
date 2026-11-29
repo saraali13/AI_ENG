@@ -1,0 +1,27 @@
+==============================================================================
+LLM       : offline-demo stand-in (rule-based, NOT a language model)
+Embedding : glove   collection: documents_chunked
+Max steps : 8
+Request   : What time do you open on Sunday?
+==============================================================================
+
+--- Iteration 1 --------------------------------------------------------
+  THOUGHT      No special topic recognised; the question needs facts, so I will search it directly.
+  ACTION       search({"query": "What time do you open on Sunday?", "top_k": 3})
+  STATUS       ok
+  OBSERVATION  1228 chars; [1] source: hours_access.txt | section: WHEN WE ARE OPEN | distance: 0.549
+
+--- Iteration 2 --------------------------------------------------------
+  THOUGHT      Every topic in the question has evidence now. I can answer and must separate what is confirmed from what is not.
+  DECISION     enough evidence -> FINAL ANSWER
+
+==============================================================================
+STOPPED BECAUSE : final_answer    iterations used: 2    successful tool calls: 1
+==============================================================================
+Confirmed by the documents:
+- WHEN WE ARE OPEN. (hours_access.txt, WHEN WE ARE OPEN)
+- Sunday: 9:00 to 17:00 (hours_access.txt, WHEN WE ARE OPEN)
+
+Sources: hours_access.txt
+
+Grounding check: every cited file was retrieved during the run.

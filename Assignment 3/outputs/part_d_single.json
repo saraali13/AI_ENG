@@ -1,0 +1,31 @@
+{
+  "llm": "offline-demo stand-in (rule-based, NOT a language model)",
+  "question": "What time do you open on Sunday?",
+  "stopped_because": "final_answer",
+  "answer": "Confirmed by the documents:\n- WHEN WE ARE OPEN. (hours_access.txt, WHEN WE ARE OPEN)\n- Sunday: 9:00 to 17:00 (hours_access.txt, WHEN WE ARE OPEN)\n\nSources: hours_access.txt",
+  "warnings": [],
+  "steps": [
+    {
+      "n": 1,
+      "thought": "No special topic recognised; the question needs facts, so I will search it directly.",
+      "action": {
+        "name": "search",
+        "arguments": {
+          "query": "What time do you open on Sunday?",
+          "top_k": 3
+        }
+      },
+      "status": "ok",
+      "observation": "[1] source: hours_access.txt | section: WHEN WE ARE OPEN | distance: 0.549\nThe Wandering Kettle - Hours and Directions. WHEN WE ARE OPEN.\nMonday: 8:00 to 18:00\nTuesday: 8:00 to 18:00\nWednesday: closed\nThursday: 8:00 to 20:00\nFriday: 8:00 to 22:00\nSaturday: 9:00 to 22:00\nSunday: 9:00 to 17:00\n\nWe are closed every Wednesday because that is when the roasting happens and\nthe whole ground floor smells of smoke. We also close for the first week of\nJanuary and for three days in mid August.\n\nThe last order is taken fifteen minutes before we lock the door.\n\n[2] source: faq.txt | section: CAN I STAY AND WORK? | distance: 0.677\nThe Wandering Kettle - Questions We Get Asked. CAN I STAY AND WORK?.\nYes, on most days. We ask for one order every ninety minutes, and we ask you\nto move to a smaller table if the room fills up. On Friday and Saturday after\nsix in the evening we put the laptops away and the room becomes a place for\nconversation instead.\n\n[3] source: faq.txt | section: DO YOU TAKE RESERVATIONS? | distance: 0.701\nThe Wandering Kettle - Questions We Get Asked. DO YOU TAKE RESERVATIONS?.\nNot for one or two people. For groups of five or more, send a message the day\nbefore and we will hold the long table by the window.",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "thought": "Every topic in the question has evidence now. I can answer and must separate what is confirmed from what is not.",
+      "action": null,
+      "status": "final",
+      "observation": "",
+      "note": ""
+    }
+  ]
+}

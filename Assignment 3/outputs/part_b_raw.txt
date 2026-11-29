@@ -1,0 +1,76 @@
+
+==============================================================================
+1. initialize  (request, id=1): both sides state version + capabilities
+==============================================================================
+  CLIENT -> SERVER  {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "raw-client", "version": "0.1"}}}
+  SERVER -> CLIENT  {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-06-18","serverInfo":{"name":"rag-search-server","version":""}}}
+
+  -> agreed protocol : 2025-06-18
+  -> server          : rag-search-server
+  -> capabilities    : ['prompts', 'resources', 'tools']
+
+==============================================================================
+2. notifications/initialized  (notification, no id, no reply)
+==============================================================================
+  CLIENT -> SERVER  {"jsonrpc": "2.0", "method": "notifications/initialized"}
+
+  -> handshake complete; the server now accepts normal requests
+
+==============================================================================
+3. tools/list  (request, id=2): discovery - what can I call, with what arguments?
+==============================================================================
+  CLIENT -> SERVER  {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}
+  SERVER -> CLIENT  {"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"\nSearch the documents of a cafe called The Wandering Kettle by meaning.\n\nUse this to answer questions about the menu, prices, opening hours,\nlocation, wifi and power sockets, pets and animals, allergies and dietary\noptions, the staff handbook, and the history of the ... [cut: 2430 chars in total]
+
+  tool      : search
+  arguments : {'query': 'string', 'top_k': 'integer', 'source': [{'type': 'string'}, {'type': 'null'}]}
+  required  : ['query']
+  summary   : Search the documents of a cafe called The Wandering Kettle by meaning.
+
+  tool      : list_documents
+  arguments : {}
+  required  : []
+  summary   : List the names of the document files that can be searched.
+
+  tool      : get_document
+  arguments : {'name': 'string'}
+  required  : ['name']
+  summary   : Return one document file in full, by its exact file name.
+
+==============================================================================
+4. tools/call  (request, id=3): invocation - actually run `search`
+==============================================================================
+  CLIENT -> SERVER  {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "search", "arguments": {"query": "can I bring a dog", "top_k": 1}}}
+  SERVER -> CLIENT  {"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"[1] source: faq.txt | section: ANIMALS | distance: 0.420\nThe Wandering Kettle - Questions We Get Asked. ANIMALS.\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. There is a water bowl by the terrace door. Assistance\nanimals a ... [cut: 715 chars in total]
+
+  -> isError=False  content type=text  292 chars
+
+==============================================================================
+5. failure paths: what does the protocol do when the call is wrong?
+==============================================================================
+
+  (a) a tool name that does not exist
+  CLIENT -> SERVER  {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "delete_everything", "arguments": {}}}
+  SERVER -> CLIENT  {"jsonrpc":"2.0","id":4,"result":{"content":[{"text":"Unknown tool: delete_everything","type":"text"}],"isError":true}}
+
+  -> top-level keys: ['id', 'jsonrpc', 'result']   result.isError=True
+
+  (b) a required argument is missing
+  CLIENT -> SERVER  {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "search", "arguments": {}}}
+  SERVER -> CLIENT  {"jsonrpc":"2.0","id":5,"result":{"content":[{"text":"Error executing tool search: 1 validation error for searchArguments\nquery\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing","type":"text"}],"isError":true}}
+
+  -> top-level keys: ['id', 'jsonrpc', 'result']   result.isError=True
+
+  (c) valid call, but the tool itself rejects the value (top_k=99)
+  CLIENT -> SERVER  {"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "search", "arguments": {"query": "tea", "top_k": 99}}}
+  SERVER -> CLIENT  {"jsonrpc":"2.0","id":6,"result":{"content":[{"text":"Error executing tool search: top_k must be between 1 and 10.","type":"text"}],"isError":true}}
+
+  -> top-level keys: ['id', 'jsonrpc', 'result']   isError=True   text='Error executing tool search: top_k must be between 1 and 10.'
+  -> so: protocol-level failures AND tool-level failures both arrive as result.isError=true;
+     a JSON-RPC 'error' object is reserved for malformed JSON-RPC / unknown methods.
+
+==============================================================================
+6. shutdown: close stdin -> EOF -> server exits
+==============================================================================
+
+  server exit code: 0

@@ -1,0 +1,11 @@
+LLM backend : offline-demo stand-in (rule-based, NOT a language model)
+Collection  : documents_chunked    guard=full    max_distance=None
+
+best retrieval distance per question (smaller = closer):
+  IN-SCOPE  0.594  What time do you close on Friday?
+  IN-SCOPE  0.139  How much is a flat white and what pastries do you have?
+  IN-SCOPE  0.314  I'm allergic to nuts. Is anything safe for me?
+  IN-SCOPE  0.301  Can I bring my dog to the cafe?
+  IN-SCOPE  0.407  Is there wifi, and where can I plug in my laptop?
+  OUT-SCOPE 0.471  What is the cafe's phone number?
+  OUT-SCOPE 0.415  Do you deliver food to my house?

@@ -1,0 +1,25 @@
+==============================================================================
+LLM       : offline-demo stand-in (rule-based, NOT a language model)
+Embedding : glove   collection: documents_chunked
+Max steps : 2
+Request   : I'm planning to visit the café with my cat. Can I sit outside, what food options are available, and are there any allergy considerations I should know about?
+==============================================================================
+
+--- Iteration 1 --------------------------------------------------------
+  THOUGHT      Still missing evidence about 'outdoor'. Topics not yet researched: ['outdoor', 'food', 'allergy']. I will search for it.
+  ACTION       search({"query": "outdoor terrace seating animals pets", "top_k": 3})
+  STATUS       ok
+  OBSERVATION  968 chars; [1] source: faq.txt | section: ANIMALS | distance: 0.220
+
+--- Iteration 2 --------------------------------------------------------
+  THOUGHT      Still missing evidence about 'food'. Topics not yet researched: ['food', 'allergy']. I will search for it.
+  ACTION       search({"query": "food menu plates sandwiches pastries", "top_k": 3})
+  STATUS       ok
+  OBSERVATION  1469 chars; [1] source: menu_food.txt | section: SANDWICHES | distance: 0.114
+
+!! stopped: max_steps
+
+==============================================================================
+STOPPED BECAUSE : max_steps    iterations used: 2    successful tool calls: 2
+==============================================================================
+I could not complete this request: I reached the limit of 2 steps without being able to answer, and I will not guess. Passages I did retrieve (unverified, not an answer): faq.txt (ANIMALS); faq.txt (CHILDREN); hours_access.txt (PARKING AND BICYCLES); menu_food.txt (ALL DAY PLATES); menu_food.txt (PASTRY CASE); menu_food.txt (SANDWICHES). Please try a narrower question.

@@ -1,0 +1,189 @@
+{
+  "embedding": "intfloat/multilingual-e5-small",
+  "n": 8,
+  "rows": [
+    {
+      "q": "What time do you close on Friday?",
+      "variant": "BASELINE",
+      "top1_ok": true,
+      "top1_chars": 1277,
+      "top1": "hours_access.txt / (whole file)",
+      "dist": 0.199
+    },
+    {
+      "q": "What time do you close on Friday?",
+      "variant": "IMPROVED",
+      "top1_ok": false,
+      "top1_chars": 321,
+      "top1": "faq.txt / CAN I STAY AND WORK?",
+      "dist": 0.168
+    },
+    {
+      "q": "Can I bring my dog to the cafe?",
+      "variant": "BASELINE",
+      "top1_ok": false,
+      "top1_chars": 1397,
+      "top1": "menu_drinks.txt / (whole file)",
+      "dist": 0.213
+    },
+    {
+      "q": "Can I bring my dog to the cafe?",
+      "variant": "IMPROVED",
+      "top1_ok": true,
+      "top1_chars": 235,
+      "top1": "faq.txt / ANIMALS",
+      "dist": 0.185
+    },
+    {
+      "q": "Do you have oat milk?",
+      "variant": "BASELINE",
+      "top1_ok": true,
+      "top1_chars": 1618,
+      "top1": "allergens.txt / (whole file)",
+      "dist": 0.194
+    },
+    {
+      "q": "Do you have oat milk?",
+      "variant": "IMPROVED",
+      "top1_ok": true,
+      "top1_chars": 430,
+      "top1": "allergens.txt / WITHOUT MILK",
+      "dist": 0.152
+    },
+    {
+      "q": "How much does a flat white cost?",
+      "variant": "BASELINE",
+      "top1_ok": true,
+      "top1_chars": 1397,
+      "top1": "menu_drinks.txt / (whole file)",
+      "dist": 0.213
+    },
+    {
+      "q": "How much does a flat white cost?",
+      "variant": "IMPROVED",
+      "top1_ok": true,
+      "top1_chars": 496,
+      "top1": "menu_drinks.txt / ESPRESSO BAR",
+      "dist": 0.19
+    },
+    {
+      "q": "How do I get there from the station?",
+      "variant": "BASELINE",
+      "top1_ok": true,
+      "top1_chars": 1277,
+      "top1": "hours_access.txt / (whole file)",
+      "dist": 0.201
+    },
+    {
+      "q": "How do I get there from the station?",
+      "variant": "IMPROVED",
+      "top1_ok": true,
+      "top1_chars": 311,
+      "top1": "hours_access.txt / GETTING HERE",
+      "dist": 0.16
+    },
+    {
+      "q": "Is there wifi and where can I plug in my laptop?",
+      "variant": "BASELINE",
+      "top1_ok": true,
+      "top1_chars": 1642,
+      "top1": "faq.txt / (whole file)",
+      "dist": 0.199
+    },
+    {
+      "q": "Is there wifi and where can I plug in my laptop?",
+      "variant": "IMPROVED",
+      "top1_ok": true,
+      "top1_chars": 216,
+      "top1": "faq.txt / IS THERE WIRELESS INTERNET?",
+      "dist": 0.153
+    },
+    {
+      "q": "Are there any vegan options?",
+      "variant": "BASELINE",
+      "top1_ok": true,
+      "top1_chars": 1618,
+      "top1": "allergens.txt / (whole file)",
+      "dist": 0.189
+    },
+    {
+      "q": "Are there any vegan options?",
+      "variant": "IMPROVED",
+      "top1_ok": false,
+      "top1_chars": 430,
+      "top1": "allergens.txt / WITHOUT MILK",
+      "dist": 0.17
+    },
+    {
+      "q": "Who owns the cafe and why is it called the Wandering Kettle?",
+      "variant": "BASELINE",
+      "top1_ok": true,
+      "top1_chars": 1545,
+      "top1": "story.txt / (whole file)",
+      "dist": 0.145
+    },
+    {
+      "q": "Who owns the cafe and why is it called the Wandering Kettle?",
+      "variant": "IMPROVED",
+      "top1_ok": true,
+      "top1_chars": 326,
+      "top1": "story.txt / THE NAME",
+      "dist": 0.14
+    }
+  ],
+  "summary": {
+    "base": {
+      "top1": 7,
+      "top3": 8,
+      "chars": 11771
+    },
+    "imp": {
+      "top1": 6,
+      "top3": 8,
+      "chars": 2765
+    },
+    "imp_file_top1": 7,
+    "imp_file_top3": 8
+  },
+  "topk": {
+    "1": 6,
+    "2": 8,
+    "3": 8,
+    "5": 8
+  },
+  "semantic": [
+    {
+      "q": "I want something warm to drink because it is freezing outside",
+      "shared": [
+        "drink"
+      ],
+      "keyword": "2-8 (tied, score 1)",
+      "semantic": 1
+    },
+    {
+      "q": "Is there somewhere to charge my phone?",
+      "shared": [],
+      "keyword": "3-35 (tied, score 0)",
+      "semantic": 8
+    },
+    {
+      "q": "Can I bring my puppy?",
+      "shared": [],
+      "keyword": "2-35 (tied, score 0)",
+      "semantic": 1
+    },
+    {
+      "q": "Do you accept credit cards?",
+      "shared": [
+        "accept",
+        "cards"
+      ],
+      "keyword": "1",
+      "semantic": 1
+    }
+  ],
+  "entries": {
+    "baseline": 7,
+    "improved": 35
+  }
+}

@@ -1,0 +1,40 @@
+==============================================================================
+MCP SDK client  ->  server: src/server/main.py
+==============================================================================
+
+[1] await session.initialize()      (initialize + notifications/initialized)
+      CLIENT -> SERVER  {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "mcp", "version": "0.1.0"}}}
+      SERVER -> CLIENT  {"jsonrpc": "2.0", "id": 1, "result": {"capabilities": {"prompts": {"listChanged": false}, "resources": {"listChanged": false, "subscribe": false}, "tools": {"listChanged": false}}, "protocolVersion": "2025-11-25", "serverInfo": {"name": "rag-search-server", "version": ""}}}
+      CLIENT -> SERVER  {"jsonrpc": "2.0", "method": "notifications/initialized"}
+    -> server name = rag-search-server, protocol = 2025-11-25
+
+[2] await session.list_tools()      (tools/list)
+      CLIENT -> SERVER  {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}
+      SERVER -> CLIENT  {"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"description": "\nSearch the documents of a cafe called The Wandering Kettle by meaning.\n\nUse this to answer questions about the menu, prices, opening hours,\nlocation, wifi and power sockets, pets and animals, allergies and dietary\noptions, the s ... [cut: 2536 chars]
+    -> the server exposes 3 tools:
+       - search(query, top_k, source)
+       - list_documents()
+       - get_document(name)
+
+[3] await session.call_tool("search", {"query": "can I bring a dog", "top_k": 1})
+      CLIENT -> SERVER  {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "search", "arguments": {"query": "can I bring a dog", "top_k": 1}}}
+      SERVER -> CLIENT  {"jsonrpc": "2.0", "id": 3, "result": {"content": [{"text": "[1] source: faq.txt | section: ANIMALS | distance: 0.420\nThe Wandering Kettle - Questions We Get Asked. ANIMALS.\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. There is a water bowl by th ... [cut: 729 chars]
+    -> is_error=False, 1 content block(s) of type 'text'
+    -> text returned to the caller:
+       | [1] source: faq.txt | section: ANIMALS | distance: 0.420
+       | The Wandering Kettle - Questions We Get Asked. ANIMALS.
+       | Dogs are welcome on the small terrace at the top of the stairs, but not
+       | inside the room itself. There is a water bowl by the terrace door. Assistance
+       | animals are welcome anywhere.
+
+[4] await session.call_tool("list_documents", {})   (a second tool)
+      CLIENT -> SERVER  {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "list_documents", "arguments": {}}}
+      SERVER -> CLIENT  {"jsonrpc": "2.0", "id": 4, "result": {"content": [{"text": "allergens.txt\nfaq.txt\nhours_access.txt\nmenu_drinks.txt\nmenu_food.txt\nstaff_handbook.txt\nstory.txt", "type": "text"}], "isError": false, "structuredContent": {"result": "allergens.txt\nfaq.txt\nhours_access.txt\nmenu_drinks.txt\nmenu_ ... [cut: 343 chars]
+    -> ['allergens.txt', 'faq.txt', 'hours_access.txt', 'menu_drinks.txt', 'menu_food.txt', 'staff_handbook.txt', 'story.txt']
+
+[5] a wrong call: get_document("secret.txt")
+      CLIENT -> SERVER  {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "get_document", "arguments": {"name": "secret.txt"}}}
+      SERVER -> CLIENT  {"jsonrpc": "2.0", "id": 5, "result": {"content": [{"text": "Error executing tool get_document: there is no document named 'secret.txt'. Valid names: allergens.txt, faq.txt, hours_access.txt, menu_drinks.txt, menu_food.txt, staff_handbook.txt, story.txt.", "type": "text"}], "isError": true}}
+    -> is_error=True: Error executing tool get_document: there is no document named 'secret.txt'. Valid names: allergens.txt, faq.tx
+
+Connection closed by leaving the two `async with` blocks; the server process stopped.

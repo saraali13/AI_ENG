@@ -1,0 +1,8 @@
+=== Indexing ===
+Documents : /home/claude/sub/data/documents
+ChromaDB  : /home/claude/sub/chroma_db
+Embedding : glove-50 (SIF average)
+
+[1] Read 7 files
+[2] 'documents'         : 7 entries (one per file)
+[3] 'documents_chunked' : 35 entries (one per section)
